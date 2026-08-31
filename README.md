@@ -28,6 +28,66 @@ A Telegram bot with a recipe catalog in Russian and English. Users can browse re
 - **PostgreSQL** + **[psycopg](https://www.psycopg.org/psycopg3/)** (async) — database
 - JSON — storage for interface translations and recipe data
 
+## Project structure
+
+```
+telegram-recipes_bot/
+├── app/
+│   ├── bot/
+│   │   ├── enums/
+│   │   │   └── roles.py               # User roles (admin/user)
+│   │   ├── filters/
+│   │   │   └── filters.py             # Custom handler filters
+│   │   ├── handlers/
+│   │   │   ├── admin.py               # Admin commands (ban, statistics)
+│   │   │   ├── others.py              # Miscellaneous handlers
+│   │   │   ├── settings.py            # Settings (language switch, etc.)
+│   │   │   └── user.py                # User commands (menu, recipes)
+│   │   ├── i18n/
+│   │   │   ├── translator.py          # Interface localization
+│   │   │   └── translator_recipes.py  # Recipe localization
+│   │   ├── keyboards/
+│   │   │   ├── callback_factory/
+│   │   │   │   └── callback_data.py   # Callback data for inline buttons
+│   │   │   ├── categories.py          # Recipe categories keyboard
+│   │   │   ├── keyboards.py           # Shared keyboards
+│   │   │   ├── menu_button.py         # Menu button
+│   │   │   ├── menu_kb.py             # Main menu keyboard
+│   │   │   ├── recipe_kb.py           # Recipe card keyboard
+│   │   │   └── recipes_list.py        # Recipe list keyboard
+│   │   ├── middlewares/
+│   │   │   ├── database.py            # Database access middleware
+│   │   │   └── user_pipeline.py       # User processing middleware
+│   │   ├── states/
+│   │   │   └── states.py              # FSM states
+│   │   └── bot.py                     # Bot initialization and startup
+│   ├── infrastructure/
+│   │   └── database/
+│   │       ├── connection.py          # PostgreSQL connection
+│   │       └── db.py                  # Database queries
+│   └── services/
+│       └── services.py                # Application business logic
+├── config/
+│   └── config.py                      # Load configuration from .env
+├── locales/
+│   ├── en/
+│   │   ├── recipes_en.json            # Recipes in English
+│   │   └── txt.py                     # Interface text in English
+│   └── ru/
+│       ├── recipes_ru.json            # Recipes in Russian
+│       └── txt.py                     # Interface text in Russian
+├── migrations/
+│   └── create_tables.py               # Database table creation
+├── .env.example                       # Environment variables template
+├── .gitignore
+├── docker-compose.yml                 # Docker Compose configuration
+├── Dockerfile                         # Application image
+├── entrypoint.sh                      # Container entrypoint script
+├── main.py                            # Application entry point
+├── requirements.txt                   # Python dependencies
+└── README.md
+```
+
 ## Database structure
 
 - **`users`** — user data (language, role, ban status)
