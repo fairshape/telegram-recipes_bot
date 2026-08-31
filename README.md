@@ -118,37 +118,6 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-## Environment variables
-
-To run the application, create a `.env` file in the project root and fill it in according to the following template:
-
-| Variable | Type / Example | Description |
-| :--- | :--- | :--- |
-| **Logging** | | |
-| `LOG_LEVEL` | `DEBUG` / `INFO` | Application logging level |
-| `LOG_FORMAT` | `"[%(asctime)s] #%..."` | Log output format string |
-| **Bot** | | |
-| `BOT_TOKEN` | `123456:ABC...` | Telegram bot token from [@BotFather](https://t.me/BotFather) |
-| `ADMIN_IDS` | `173901673` | Telegram IDs of bot administrators (comma-separated) |
-| **PostgreSQL** | | |
-| `POSTGRES_DB` | `postgres` | Database name |
-| `POSTGRES_HOST` | `postgres` / `localhost` | Host for connecting to the DB (service name in Docker) |
-| `POSTGRES_PORT` | `5432` | Port for connecting to PostgreSQL |
-| `POSTGRES_USER` | `postgres` | Database username |
-| `POSTGRES_PASSWORD` | `your_password` | Database user password |
-| **PgAdmin** | | |
-| `PGADMIN_DEFAULT_EMAIL` | `admin@example.com` | Email for logging into the PgAdmin panel |
-| `PGADMIN_DEFAULT_PASSWORD`| `your_password` | Password for logging into the PgAdmin panel |
-| `PGADMIN_PORT` | `5050` | External web port for the PgAdmin interface |
-| **Redis** | | |
-| `REDIS_DATABASE` | `1` | Redis database number in use (0-15) |
-| `REDIS_HOST` | `redis` / `localhost` | Host for connecting to Redis (service name in Docker) |
-| `REDIS_PORT` | `6379` | Port for connecting to Redis |
-| `REDIS_USERNAME` | `default` | Redis username (**do not change!**) |
-| `REDIS_PASSWORD` | `default` | Password for accessing Redis |
-
-> ⚠️ **Important:** The `.env` file contains sensitive data and **must not** be committed to the Git repository. Make sure it's added to `.gitignore`. For collaborative work, only share the template structure (e.g., `.env.example`).
-
 ## Localization
 
 Interface text and recipes are stored separately for each language:
