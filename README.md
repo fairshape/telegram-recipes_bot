@@ -94,6 +94,15 @@ telegram-recipes_bot/
 - **`activity`** — daily user activity tracking
 - **`favourites`** — users' favorite recipes (array of recipe `id`s, no limit)
 
+## Prerequisites
+
+Before running the project, make sure you have the following installed:
+
+- **[Docker](https://docs.docker.com/get-docker/)** (20.10+) and **[Docker Compose](https://docs.docker.com/compose/install/)** (v2+) — the bot, PostgreSQL, pgAdmin, and Redis all run as containers, so no local Python or database setup is required
+- **[Git](https://git-scm.com/downloads)** — to clone the repository
+- **A Telegram Bot Token** — create one via [@BotFather](https://t.me/BotFather)
+- **Your Telegram user ID** — needed to set `ADMIN_IDS` for admin access; you can get it from [@userinfobot](https://t.me/userinfobot)
+
 ## Installation and setup
 
 ```bash
@@ -105,7 +114,7 @@ cd telegram-recipes_bot
 cp .env.example .env
 # fill in BOT_TOKEN, ADMIN_IDS, and other parameters
 
-# Start the bot
+# Start the bot 
 docker compose up -d --build
 ```
 
