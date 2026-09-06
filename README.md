@@ -26,7 +26,8 @@ A Telegram bot with a recipe catalog in Russian and English. Users can browse re
 
 - **Python** + **[aiogram](https://docs.aiogram.dev/)** — asynchronous framework for the Telegram Bot API
 - **PostgreSQL** + **[psycopg](https://www.psycopg.org/psycopg3/)** (async) — database
-- JSON — storage for interface translations and recipe data
+- **Redis** + **[redis-py](https://readthedocs.io)** (async) — in-memory data store for caching, session management, and rate limiting
+- JSON — storage for interface translations and recipe data- **Python** + **[aiogram](https://docs.aiogram.dev/)** — asynchronous framework for the Telegram Bot API
 
 ## Project structure
 
