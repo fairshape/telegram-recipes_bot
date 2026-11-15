@@ -106,16 +106,20 @@ Before running the project, make sure you have the following installed:
 
 ## Installation and setup
 
+Clone the repository
 ```bash
-# Clone the repository
 git clone https://github.com/fairshape/telegram-recipes_bot.git
 cd telegram-recipes_bot
+```
 
-# Set up environment variables
+Set up environment variables
+```bash
 cp .env.example .env
-# fill in BOT_TOKEN, ADMIN_IDS, and other parameters
+```
+fill in BOT_TOKEN, ADMIN_IDS, and other parameters
 
-# Start the bot 
+Start the bot
+```bash 
 docker compose up -d --build
 ```
 
