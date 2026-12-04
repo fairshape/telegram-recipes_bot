@@ -14,14 +14,39 @@ Browse **792 recipes across 14 categories** in English or Russian. Each dish has
 
 <a name="features"></a>
 
-## ✨ Features
+## ✨ Bot Features
 
-- 📚 **Browse by category.** Open `/menu` and explore dishes six at a time, from breakfasts to desserts.
-- 🔎 **Search by name.** Enter part of a title in the selected language. A search for `carbonara` finds **Spaghetti alla Carbonara**.
-- 🍳 **Cook from the recipe card.** Check the ingredients, then tap **Cooking** for the instructions.
-- ⭐ **Save favorites.** Bookmark a dish from its card and reopen it from the main menu.
-- 🌍 **Switch languages.** Use `/lang` to change both the controls and the recipes. Saved dishes keep the same IDs in both catalogs.
-- 🛡️ **Manage access.** Admins can use `/ban` and `/unban` to manage registered users. The `/statistics` command lists the five most active users by action count.
+Send `/start` to create your profile on the first visit or restart a conversation. Then open `/menu` to choose **Catalog**, **Search by name**, or **Favorites**. The Telegram command menu and `/help` show the commands available to your role.
+
+### 📚 Find a dish
+
+- **Browse by category.** Choose from 14 categories, including Breakfast, Pasta, Seafood, Vegan, and Dessert. Each page shows up to six numbered dishes, with arrows and a page counter.
+- **Search by title.** Type any part of a dish name in the current language. Search ignores capitalization and shows the number of matches. If the list is empty, you can immediately try another name.
+- **Keep your place.** Open a dish from any list and tap **Back** to return to the page you were browsing. This works for categories, search results, and favorites.
+
+### 🍳 Cook from a recipe card
+
+The card shows the dish, its category and cuisine, and the ingredients with their quantities. Tap **Cooking** to open the full preparation instructions. Tap **Back to ingredients** when you need to check an amount.
+
+### ⭐ Build a personal cookbook
+
+Tap **Add to favorites** on a recipe card. The bot confirms the save and keeps one entry per dish in your collection. Open **Favorites** from the main menu to browse saved dishes. To remove one, reopen its card and tap **Remove from favorites**.
+
+### 🌍 Use the cookbook in two languages
+
+On your first visit, the bot uses your Telegram language if it matches English or Russian. Russian is the fallback. Open `/lang` to preview a choice, then tap **Save** to apply it or **Cancel** to keep your preference. Menus, search, and recipe text use the selected language. A dish saved in English also appears in your Russian favorites under its translated title.
+
+### 🛡️ Moderate access and review activity
+
+Admins get three additional commands in their chat menu. The bot assigns the admin role at registration using `ADMIN_IDS`.
+
+| Command | What it does |
+| --- | --- |
+| `/ban @username` or `/ban 123456789` | Silently blocks a registered user's messages and button actions. |
+| `/unban @username` or `/unban 123456789` | Restores access. The bot reports if the account is unknown or already has the requested status. |
+| `/statistics` | Shows up to five users, ranked by total recorded actions across all days, with their Telegram IDs and counts. |
+
+The bot counts activity per user and day after handling an update successfully. It also records when a user blocks the bot and marks them active again when they return with `/start`.
 
 <a name="stack"></a>
 
